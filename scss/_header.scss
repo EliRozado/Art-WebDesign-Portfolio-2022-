@@ -1,0 +1,46 @@
+$nav-links-style:(
+    font-weight: bold,
+    color: #b6658e,
+    link-color: #ae8077,
+    link-hover:#fdb2a3
+);
+
+$website-title:(
+    font-weight: 200,
+);
+
+.grid-header{
+    @include grid-columns(1,6);
+    @include flex-settings($direction: column, $align-items: center);
+    padding: 15px 20px;
+    h1{
+        font-weight: map-get($website-title, font-weight);
+    }
+}
+
+.nav-menu{
+    @include flex-settings($gap: 15px);
+    @extend .list-styles;
+    padding-top:15px;
+    font-size: 17px;
+    a{    
+        font-weight: map-get($nav-links-style, font-weight);
+        color: map-get($nav-links-style, link-color);
+        transition: all 300ms;
+        &:hover{
+            color:map-get($nav-links-style, link-hover);
+        }
+    }
+} 
+
+
+/* mobile */
+@media screen and (max-width:768px){
+    .grid-header{
+        .nav-menu {
+            a{
+                font-size: 14px;
+            }
+        }
+    }    
+}

@@ -1,0 +1,94 @@
+/* animation classes*/
+.anim-index{
+    animation: fade-in-top ease 2s forwards;
+    animation-delay: 3s;
+}
+
+.anim-index-bg{
+    -webkit-animation: autumnpeek ease 3s forwards;
+    -moz-animation: autumnpeek ease 3s forwards;
+    -o-animation: autumnpeek ease 3s forwards;
+    -ms-animation: autumnpeek ease 3s forwards;
+    animation: autumnpeek ease 3s forwards;
+}
+
+.anim-header{
+    animation: slide-to-top ease 2s forwards;
+}
+
+.anim-cont{
+    @extend .anim-header;
+    animation-delay: 1s;
+}
+
+
+/* animations */
+@keyframes fade-in-top{
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* index peek */
+@-webkit-keyframes autumnpeek {
+    from {
+        -webkit-transform: translateY(250px);
+    }
+    to {
+        -webkit-transform: translateY(0px);
+    }
+}
+
+@-moz-keyframes autumnpeek {
+    from {
+        -moz-transform: translateY(250px);
+    }
+    to {
+        -moz-transform: translateY(0px);
+    }
+}
+
+@-o-keyframes autumnpeek {
+    from {
+        -o-transform: translateY(250px);
+    }
+    to {
+        -o-transform: translateY(0px);
+    }
+}
+
+@-ms-keyframes autumnpeek {
+    from {
+        -ms-transform: translateY(250px);
+    }
+    to {
+        -ms-transform: translateY(0px);
+    }
+}
+
+@keyframes autumnpeek {
+    from {
+        transform: translateY(250px);
+    }
+    to {
+        transform: translateY(0px);
+    }
+}
+
+/* header animation */
+@keyframes slide-to-top{
+    from {
+        opacity: 0;
+        transform: translateY(250px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

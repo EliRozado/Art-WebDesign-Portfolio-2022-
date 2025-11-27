@@ -1,0 +1,34 @@
+$sm-link-style: (
+    border: 1px solid #9e528c,
+    border-radius: 20px,
+    border-hover: 1px solid #b35d9f
+);
+
+.about-section{
+    @include grid-columns(3,4);
+    padding: 20px 0px;
+    opacity: 0; 
+}
+
+.about{
+    @include flex-settings($direction: column, $align-items: center, $gap: 15px);
+    @extend .section-style;
+    text-align: center;
+    .sm-links{
+        @include flex-settings($direction: row, $gap: 7px);
+        @extend .list-styles;
+        margin-top: 5px;
+        a{
+            img{
+                border: map-get($sm-link-style, border);
+                border-radius: map-get($sm-link-style, border-radius);
+                opacity: 0.7;
+                transition: all 400ms ease;
+                &:hover{
+                    border: map-get($sm-link-style, border-hover);
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}

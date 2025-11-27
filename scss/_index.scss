@@ -1,0 +1,81 @@
+$index-styles:(
+    body-bg: url('../images/autumn-peek.png'),
+    font-family: 'Raleway',
+    title-color: #b6658e,
+    p-color: #b6658e,
+    link-color: #fdb2a3,
+);
+
+.html-index{
+    background: linear-gradient(#321b3d, #5c3370);
+    overflow-y: hidden;
+}
+
+.body-index{
+    background: map-get($index-styles, body-bg) no-repeat;
+    background-position: bottom center;
+    background-size: 30%;
+    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);   
+}
+
+.index-cont{
+    @include flex-settings($direction: column, $justify-cont: center, $align-items: center, $gap: 25px);
+    height: 100vh;
+    max-width: 1440px;
+    margin: auto;
+    font-family: 'Raleway';
+    text-align: center;
+    opacity: 0;
+    header{
+        @include flex-settings($direction: column,$gap: 30px);
+        h1{
+            font-size: 60px;
+            font-weight: 600;
+            color: map-get($index-styles, title-color);
+        }
+        .nav-index{
+            @include flex-settings($direction: row, $justify-cont:center, $gap: 15px);
+            @extend .list-styles;
+            font-size: 20px;
+            a{
+                display: inline-block;
+                position: relative;
+                font-weight: 500;
+                color: map-get($index-styles, link-color);
+                transform: translatez(0);
+                &:after{
+                    content: '';
+                    position: absolute;
+                    width: 100%;
+                    transform: scaleX(0);
+                    height: 1px;
+                    bottom: -3px;
+                    left: 0;
+                    background-color: map-get($index-styles, link-color);
+                    transform-origin: bottom right;
+                    transition: transform 0.25s ease-out;
+                }
+                &:hover:after{
+                    transform: scaleX(1);
+                    transform-origin: bottom left;
+                }
+            }
+        }
+    }
+}
+
+/* mobile */
+@media screen and (max-width:768px){
+    .body-index{
+        background-position: bottom center;
+        background-size: 90%;
+
+    }
+    .index-cont{
+        @include flex-settings($direction: column, $justify-cont: center, $align-cont: center);
+        h1{
+            font-size: 40px !important;
+        }
+    }
+}

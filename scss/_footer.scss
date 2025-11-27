@@ -1,0 +1,7 @@
+.grid-footer{
+    @include grid-columns(1,6);
+    @include flex-settings($direction: column, $align-items: center, $gap: 10px);
+    padding: 10px;
+    font-size: 12px;
+    text-align: center;
+}
